@@ -118,10 +118,6 @@ Tested on:
 
 All image processing happens entirely in your browser. Your images are never uploaded to any server, ensuring complete privacy and security.
 
-## License
-
-MIT License - Feel free to use this project for personal or commercial purposes.
-
 ## Contributing
 
 Contributions are welcome! Feel free to submit issues or pull requests.
