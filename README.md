@@ -1,70 +1,133 @@
-# Getting Started with Create React App
+# Image Compressor
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern, client-side image compression tool built with React and Tailwind CSS. Compress your images instantly without uploading them to any server - everything runs in your browser!
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- 🖼️ **Drag & Drop Upload** - Easy image upload with visual feedback
+- 🎚️ **Adjustable Compression** - Control quality with a slider (0-100)
+- 👀 **Live Preview** - See before and after side-by-side
+- 📊 **Size Comparison** - View file size reduction percentage
+- 💾 **Instant Download** - Download compressed images with one click
+- 📱 **Mobile Responsive** - Works perfectly on all devices
+- 🔒 **100% Private** - All processing happens in your browser
+- ⚡ **Fast & Efficient** - Uses Web Workers for smooth performance
 
-### `npm start`
+## Supported Formats
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- JPEG (.jpg, .jpeg)
+- PNG (.png)
+- WebP (.webp)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Technology Stack
 
-### `npm test`
+- **React** - UI framework (Create React App)
+- **Tailwind CSS** - Styling and responsive design
+- **browser-image-compression** - Client-side image compression library
+- **Modern Browser APIs** - Canvas, File API, Blob
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Installation
 
-### `npm run build`
+1. **Clone or download this project**
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+2. **Install dependencies**
+   ```bash
+   cd image-compressor
+   npm install
+   ```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+3. **Start the development server**
+   ```bash
+   npm start
+   ```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+4. **Open your browser**
+   Navigate to `http://localhost:3000`
 
-### `npm run eject`
+## Usage
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+1. **Upload an Image**
+   - Drag and drop an image onto the upload area, or
+   - Click the upload area to select a file
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+2. **Adjust Compression**
+   - Use the slider to set your desired quality level
+   - 100 = Maximum quality (larger file)
+   - 0 = Maximum compression (smaller file)
+   - The image recompresses automatically as you adjust
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+3. **Preview Results**
+   - View original and compressed images side-by-side
+   - Check the file size reduction percentage
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+4. **Download**
+   - Click "Download Compressed Image" to save your compressed image
+   - The filename will include "-compressed" suffix
 
-## Learn More
+## Project Structure
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```
+image-compressor/
+├── public/
+│   └── index.html              # HTML template
+├── src/
+│   ├── components/
+│   │   ├── UploadSection.jsx   # Drag-and-drop upload UI
+│   │   ├── CompressionControls.jsx  # Quality slider
+│   │   ├── PreviewSection.jsx  # Before/after preview
+│   │   └── DownloadButton.jsx  # Download trigger
+│   ├── utils/
+│   │   └── imageCompression.js # Compression logic
+│   ├── App.jsx                 # Main app component
+│   ├── index.js                # React entry point
+│   └── index.css               # Tailwind imports
+├── package.json
+├── tailwind.config.js
+└── README.md
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Build for Production
 
-### Code Splitting
+```bash
+npm run build
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+This creates an optimized production build in the `build/` folder, ready to deploy to any static hosting service.
 
-### Analyzing the Bundle Size
+## Browser Compatibility
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Works in all modern browsers that support:
+- Canvas API
+- File API
+- Blob and URL.createObjectURL
+- ES6+ JavaScript
 
-### Making a Progressive Web App
+Tested on:
+- Chrome 90+
+- Firefox 88+
+- Safari 14+
+- Edge 90+
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## Performance Tips
 
-### Advanced Configuration
+- For best results, use quality levels between 60-90
+- Very large images (>10MB) may take a few seconds to process
+- The app uses Web Workers to avoid blocking the UI
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## Privacy & Security
 
-### Deployment
+All image processing happens entirely in your browser. Your images are never uploaded to any server, ensuring complete privacy and security.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## License
 
-### `npm run build` fails to minify
+MIT License - Feel free to use this project for personal or commercial purposes.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Contributing
+
+Contributions are welcome! Feel free to submit issues or pull requests.
+
+## Acknowledgments
+
+- Built with [Create React App](https://create-react-app.dev/)
+- Styled with [Tailwind CSS](https://tailwindcss.com/)
+- Compression powered by [browser-image-compression](https://github.com/Donaldcwl/browser-image-compression)
