@@ -1,6 +1,12 @@
-# Image Compressor
+# [Image Compressor](https://klamda.github.io/Image-Compressor/)
 
 A modern, client-side image compression tool built with React and Tailwind CSS. Compress your images instantly without uploading them to any server - everything runs in your browser!
+
+<a href="https://klamda.github.io/Image-Compressor/">
+<img src="images/ImageCompressorHomePage.png" style="border-radius:15px" alt="Image Compressor Screenshot" />
+</a>
+
+Refer to the live demo [here](https://klamda.github.io/Image-Compressor/).
 
 ## Features
 
@@ -29,38 +35,38 @@ A modern, client-side image compression tool built with React and Tailwind CSS. 
 ## Installation
 
 1. **Clone or download this project**
-
 2. **Install dependencies**
+
    ```bash
    cd image-compressor
    npm install
    ```
-
 3. **Start the development server**
+
    ```bash
    npm start
    ```
-
 4. **Open your browser**
    Navigate to `http://localhost:3000`
 
 ## Usage
 
 1. **Upload an Image**
+
    - Drag and drop an image onto the upload area, or
    - Click the upload area to select a file
-
 2. **Adjust Compression**
+
    - Use the slider to set your desired quality level
    - 100 = Maximum quality (larger file)
    - 0 = Maximum compression (smaller file)
    - The image recompresses automatically as you adjust
-
 3. **Preview Results**
+
    - View original and compressed images side-by-side
    - Check the file size reduction percentage
-
 4. **Download**
+
    - Click "Download Compressed Image" to save your compressed image
    - The filename will include "-compressed" suffix
 
@@ -97,12 +103,14 @@ This creates an optimized production build in the `build/` folder, ready to depl
 ## Browser Compatibility
 
 Works in all modern browsers that support:
+
 - Canvas API
 - File API
 - Blob and URL.createObjectURL
 - ES6+ JavaScript
 
 Tested on:
+
 - Chrome 90+
 - Firefox 88+
 - Safari 14+
