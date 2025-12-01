@@ -12,10 +12,11 @@ export async function compressImage(imageFile, quality) {
         const qualityDecimal = quality / 100;
 
         const options = {
-            maxSizeMB: 10, // Maximum file size in MB
+            // Remove maxSizeMB to let quality parameter take full control
             maxWidthOrHeight: 1920, // Max dimension
             useWebWorker: true,
-            quality: qualityDecimal,
+            initialQuality: qualityDecimal, // Use initialQuality for better control
+            alwaysKeepResolution: true, // Don't reduce resolution
             fileType: imageFile.type, // Preserve original format
         };
 

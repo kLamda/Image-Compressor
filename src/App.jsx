@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import UploadSection from './components/UploadSection';
 import CompressionControls from './components/CompressionControls';
 import PreviewSection from './components/PreviewSection';
@@ -55,7 +55,7 @@ function App() {
      * Perform image compression
      * Uses the compression utility to compress the image
      */
-    const performCompression = async (file, quality) => {
+    const performCompression = useCallback(async (file, quality) => {
         try {
             setIsCompressing(true);
 
@@ -70,7 +70,7 @@ function App() {
         } finally {
             setIsCompressing(false);
         }
-    };
+    }, []);
 
     /**
      * Effect: Recompress when compression level changes
@@ -84,7 +84,7 @@ function App() {
         }, 300); // 300ms debounce
 
         return () => clearTimeout(timeoutId);
-    }, [compressionLevel, originalFile]);
+    }, [compressionLevel, originalFile, performCompression]);
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-violet-600 via-purple-600 to-indigo-700 py-12 px-4 relative overflow-hidden">
